@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta moteles 2027</title>
+<meta name="claude:search" content="Propuesta de inversión de una sola página para un plan de páginas web, Google, contenido y asistente de WhatsApp con IA para moteles. Muestra la meta del primer año, un gráfico de lo que entra y lo que queda cada mes, cómo paga cada motel, qué recibe el inversionista, una calculadora por mes de lo recogido y lo gastado en IA, API y servidores, y el presupuesto de servidores. Fondo negro con acentos verde lima, al estilo de un pitch para inversionistas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f0d;--panel:#111815;--ink:#f7f8f4;--soft:#d1d7d3;--muted:#a5ada8;--line:#232b28;--axis:#46504b;--lime:#c6f135;--s1:#7da514;--s2:#338ced}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:Sora,"Space Grotesk",sans-serif;font-weight:700;line-height:1.05;margin:0;color:var(--ink)}
+h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin-top:18px;max-width:48ch}
+.sub{color:var(--muted);margin-top:12px;max-width:62ch}
+.small{font-size:14px;color:var(--muted)}
+header.band{border-top:0;padding-block:18px}
+header .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.marca{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:600}
+.marca svg{width:28px;height:28px;flex:none}
+
+.hero{border-top:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi,.cosa,.cifra,.tile{background:var(--panel);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:600;line-height:1.1}
+.kpi span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.kpi.meta b{color:var(--lime)}
+
+figure{margin:0;background:var(--panel);border-radius:18px;padding:clamp(16px,2.4vw,26px);position:relative}
+figcaption{font-weight:600;font-size:17px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;color:var(--muted);font-size:14px}
+.leyenda i{display:inline-block;vertical-align:middle;margin-right:7px}
+.k1{width:12px;height:12px;border-radius:3px;background:var(--s1)}
+.k2{width:16px;height:2px;background:var(--s2)}
+svg.graf{display:block;width:100%;overflow:visible}
+svg.graf text{font:13px "Space Grotesk",sans-serif;fill:var(--muted)}
+svg.graf .grid{stroke:var(--line);stroke-width:1}
+svg.graf .base{stroke:var(--axis);stroke-width:1}
+svg.graf .col{fill:var(--s1)}
+svg.graf .ln{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.graf .dot{fill:var(--s2);stroke:var(--panel);stroke-width:2}
+svg.graf text.lbl{fill:var(--ink);font-weight:600}
+svg.graf text.mot{fill:var(--soft);font-weight:600}
+svg.graf .hit{fill:transparent;outline:none}
+svg.graf .hit:hover,svg.graf .hit:focus-visible{fill:rgba(247,248,244,.06)}
+#tip{position:absolute;pointer-events:none;background:#1c2420;border:1px solid var(--axis);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap;transform:translateX(-50%);opacity:0}
+#tip.on{opacity:1}
+#tip strong{font-size:16px}
+#tip i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:44px;display:flex;align-items:center}
+summary:focus-visible,.hit:focus-visible,select:focus-visible,.opcion:focus-within{outline:2px solid var(--lime);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+tr.total td{font-weight:600;color:var(--ink);border-bottom:0}
+td .small{white-space:nowrap}
+
+.seis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
+.cosa p{color:var(--muted);font-size:15px}
+.paga{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:end}
+.paga .scroll svg{min-width:640px}
+.anual{font-size:clamp(30px,3.4vw,42px);font-weight:600;line-height:1.1}
+
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.pasos{list-style:none;margin:28px 0 0;padding:0}
+.pasos li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pasos b{color:var(--lime);font-weight:600}
+.cifras{display:grid;gap:12px;align-content:start}
+.cifra{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.cifra b{font-size:clamp(32px,3.6vw,44px);font-weight:600;line-height:1}
+.cifra span{color:var(--soft)}
+
+.plata .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.usos{margin-top:28px;display:grid;gap:16px}
+.uso{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.uso b{font-weight:600}
+.uso em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.uso p{grid-column:1/-1;color:var(--muted);font-size:14px}
+.barra{grid-column:1/-1;height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--lime);border-radius:6px}
+.retorno{background:var(--panel);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.retorno ol{list-style:none;margin:16px 0;padding:0;display:grid;gap:2px}
+.retorno li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.retorno li span{color:var(--muted)}
+.retorno li b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.retorno .suma{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}
+.retorno .suma b{font-size:clamp(30px,3.4vw,40px);color:var(--lime);font-weight:600}
+.retorno p{color:var(--muted);font-size:15px;margin-top:12px}
+
+.controles{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-top:24px}
+.campo{display:grid;gap:6px}
+.campo label,.campo legend{font-size:14px;color:var(--muted);padding:0}
+select{font:16px "Space Grotesk",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--axis);border-radius:10px;min-height:44px;padding:8px 12px;min-width:12em}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.opciones{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--axis);border-radius:10px;padding:3px;gap:3px}
+.opcion{display:flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:8px;cursor:pointer;color:var(--soft)}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion:has(input:checked){background:var(--lime);color:var(--bg);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.tile b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.15}
+.tile span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.tile.clave b{color:var(--lime)}
+
+.riesgos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:28px}
+.riesgo{border-top:2px solid var(--lime);padding-top:14px}
+.riesgo p{color:var(--muted)}
+footer.band{font-size:15px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer .marca{margin-right:auto}
+
+@media(max-width:900px){.hero .in,.dos,.plata .in,.paga{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.kpis{grid-template-columns:minmax(0,1fr)}.pasos li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{content:none}.stack td:empty{display:none}.stack td br{display:none}.stack td .small{margin-left:6px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div class="marca"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c6f135"/><path d="M32 8 L55 56 H42.5 L32 32 L21.5 56 H9 Z" fill="#0a0f0d"/></svg>Andrés Jaramillo</div>
+    <div class="small">Propuesta de inversión · diciembre de 2026</div>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="in">
+    <div>
+      <h1>Con 20 moteles, 2027 recoge $157 millones</h1>
+      <p class="lead">Páginas web, Google, contenido y un asistente de WhatsApp con inteligencia artificial para moteles de Palmira, Cali y alrededores. Buscamos $4 millones para el arranque y los devolvemos con $2 millones de ganancia en seis meses.</p>
+      <div class="kpis">
+        <div class="kpi"><b>$157 M</b><span>Entran en 2027</span></div>
+        <div class="kpi"><b>$215 M</b><span>Valen los 20 contratos; $58 M entran en 2028</span></div>
+        <div class="kpi"><b>$93,7 M</b><span>Quedan en 2027, después de costos, impuestos y seguridad social</span></div>
+        <div class="kpi meta"><b>$4 M → $6 M</b><span>El inversionista recibe $6 M en seis meses</span></div>
+      </div>
+    </div>
+    <figure id="graf">
+      <figcaption>Proyección 2027: lo que entra y lo que queda cada mes</figcaption>
+      <div class="leyenda"><span><i class="k1"></i>Lo que entra</span><span><i class="k2"></i>Lo que queda</span></div>
+      <svg class="graf" id="principal" role="img" aria-label="Gráfico de columnas y línea: lo que entra sube de 3 millones en enero a 18,25 millones en diciembre; lo que queda pasa de menos 0,7 millones en enero a 11,8 millones en diciembre."></svg>
+      <div id="tip" role="status" aria-live="polite"></div>
+      <details>
+        <summary>Ver las cifras mes a mes</summary>
+        <div class="scroll"><table id="tabla"><thead><tr><th>Mes</th><th>Moteles</th><th>Entra</th><th>Queda</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Cada motel paga $750.000 al mes y recibe seis cosas</h2>
+    <div class="seis">
+      <div class="cosa"><h3>Google al día</h3><p>Ficha de Google optimizada, publicaciones y respuesta a las reseñas.</p></div>
+      <div class="cosa"><h3>Página con precios al día</h3><p>El motel cambia un precio y la página se actualiza sola.</p></div>
+      <div class="cosa"><h3>Fotos normales y 360</h3><p>Una sesión de fotos y recorrido 360 de las habitaciones a mitad de año.</p></div>
+      <div class="cosa"><h3>Contenido básico</h3><p>Cuatro piezas al mes para Google y los estados de WhatsApp.</p></div>
+      <div class="cosa"><h3>Asistente de WhatsApp</h3><p>Responde precios, horarios y ubicación con IA. Incluye 1.000 respuestas al mes; las demás se cobran aparte.</p></div>
+      <div class="cosa"><h3>Informe mensual</h3><p>Reseñas nuevas y lo que pasó en Google y en redes.</p></div>
+    </div>
+    <div class="paga">
+      <figure>
+        <figcaption>Cómo paga cada motel en su año de contrato</figcaption>
+        <p class="small">Ejemplo: un motel que firma en enero.</p>
+        <div class="scroll"><svg class="graf" id="pagos" role="img" aria-label="1 millón en enero, 750.000 pesos de febrero a junio y de agosto a noviembre, 2 millones en julio y 1 millón en diciembre."></svg></div>
+      </figure>
+      <div>
+        <div class="anual">$10,75 M al año</div>
+        <p class="sub">Para el motel son unos $896.000 al mes: 23 ratos de $60.000, menos de uno por día, si cada rato le deja el 65 % (supuesto).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in dos">
+    <div>
+      <h2>Tres pilotos en enero y 20 moteles en agosto</h2>
+      <ol class="pasos">
+        <li><b>Diciembre</b><span>Página con precios automáticos, asistente de WhatsApp, contrato y material de venta.</span></li>
+        <li><b>Enero</b><span>Tres moteles piloto, a precio completo.</span></li>
+        <li><b>Febrero y marzo</b><span>Resultados de los pilotos con cifras; cinco moteles más.</span></li>
+        <li><b>Abril a agosto</b><span>Dos o tres moteles por mes, hasta llegar a 20.</span></li>
+        <li><b>Septiembre a diciembre</b><span>Atender a los 20 y preparar la renovación de 2028.</span></li>
+      </ol>
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b>145</b><span>moteles en Cali, Palmira y alrededores en nuestro listado; la meta es uno de cada siete</span></div>
+      <div class="cifra"><b>106</b><span>de ellos no tienen página propia</span></div>
+      <div class="cifra"><b>29</b><span>tienen más de 300 reseñas en Google: mucho público y poca presencia propia</span></div>
+      <div class="cifra"><b>30 h</b><span>por semana en el mes más pesado: la IA y seis diseños ya hechos permiten atender a 20 moteles</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plata">
+  <div class="in">
+    <div>
+      <h2>$4 millones para los tres primeros meses</h2>
+      <div class="usos" id="usos"></div>
+      <p class="sub">Enero cierra en −$0,7 M: entran $3 M y los costos del arranque son mayores. La inversión cubre esos meses.</p>
+    </div>
+    <div class="retorno">
+      <h3>Lo que recibe el inversionista</h3>
+      <ol>
+        <li><span>Enero</span><span>Invierte</span><b>$4.000.000</b></li>
+        <li><span>Marzo</span><span>Recibe lo que invirtió</span><b>$4.000.000</b></li>
+        <li><span>Junio</span><span>Recibe su ganancia</span><b>$2.000.000</b></li>
+      </ol>
+      <div class="suma"><span>Recibe en total, en seis meses</span><b>$6.000.000</b></div>
+      <p>Se paga de lo que entra. Si un mes no alcanza, ese pago pasa al mes siguiente: con ventas más lentas, la devolución sería en abril. En marzo, después de devolver los $4 M, al negocio le quedan $2,4 M.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calculadora">
+  <div class="in">
+    <h2>Calculadora: cómo vamos en cada mes</h2>
+    <p class="sub">Escoja el mes y el ritmo de ventas. Las cifras son acumuladas desde enero de 2027.</p>
+    <div class="controles">
+      <div class="campo">
+        <label for="mes">Mes</label>
+        <select id="mes"></select>
+      </div>
+      <fieldset class="campo">
+        <legend>Ritmo de ventas</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="ritmo" id="ritmo-plan" value="plan" checked>Plan: 20 moteles</label>
+          <label class="opcion"><input type="radio" name="ritmo" id="ritmo-lento" value="lento">Más lento: 14 moteles</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="tiles" id="calc" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in dos">
+    <div>
+      <h2>Con 20 moteles, IA, API y servidor cuestan $1,2 millones al mes</h2>
+      <p class="sub">Un solo servidor en Contabo para todos los moteles, con copias diarias. Con 20 moteles, un servidor por motel costaría unos $800.000 al mes en vez de $46.068. Al pasar de 20 moteles se sube al plan siguiente.</p>
+      <p class="sub">Meta no cobra las primeras 1.000 respuestas de cada número al mes; por eso el asistente incluye 1.000.</p>
+    </div>
+    <div>
+      <div class="scroll"><table id="presupuesto" class="stack"><thead><tr><th>Al mes</th><th>10 moteles</th><th>20 moteles</th><th>40 moteles</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" style="margin-top:10px">Precios de Contabo y de la API de Claude del 17 de diciembre de 2026, con el dólar a $3.300.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Tres riesgos y cómo se cubren</h2>
+    <div class="riesgos">
+      <div class="riesgo"><h3>Que se venda más lento</h3><p>Con un motel por mes después de los pilotos serían 14 moteles: entran $90,8 M en 2027 y quedan $44,9 M.</p></div>
+      <div class="riesgo"><h3>Que un motel deje de pagar</h3><p>Contrato de 12 meses. La sesión de fotos se agenda cuando entra su pago, y el servicio se pausa a los 15 días de mora.</p></div>
+      <div class="riesgo"><h3>Que WhatsApp cambie sus reglas</h3><p>El asistente tiene un tope de respuestas, y si falla, la recepción sigue contestando desde su aplicación. La página y la ficha de Google son del motel.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div class="marca"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c6f135"/><path d="M32 8 L55 56 H42.5 L32 32 L21.5 56 H9 Z" fill="#0a0f0d"/></svg>Andrés Jaramillo · Conferencista &amp; Consultor de IA</div>
+    <a href="https://andresjaramillo.pro">andresjaramillo.pro</a>
+    <span>hola@andresjaramillo.pro</span>
+    <a href="https://wa.me/573104238426">+57 310 423 8426</a>
+    <a href="https://instagram.com/andresjaramilloai">@andresjaramilloai</a>
+  </div>
+</footer>
+
+<script>
+{
+const D = {"meses":["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],"ingresos":[3000000,4250000,6750000,9000000,11250000,12500000,17750000,18000000,18750000,18750000,18750000,18250000],"queda":[-688686,1497964,3551188,5017840,6814492,7806032,11047220,11563848,11757532,11757532,11757532,11770076],"moteles":[3,5,8,11,14,16,18,20,20,20,20,20],"total_ingresos":157000000,"total_queda":93652570,"valor_contratos":215000000,"q1_ingresos":14000000,"q1_queda":4360466,"pico_horas":30,"inversion":4000000,"uso":[["Dedicación de tiempo completo del fundador",2000000],["IA y herramientas",1200000],["Publicidad y material de venta",600000],["Visitas a moteles y demostraciones",200000]],"pagos":{"3":4000000,"6":2000000},"caja":[2644647,3475945,2360466,7378306,14192798,19998830,31046050,42609898,54367430,66124962,77882494,89652570],"caja_lento":[2644647,2554745,3150792,1091756,3631604,4770336,10551372,15569012,20855536,26740944,33225236,40927096],"lento_moteles":14,"lento_ingresos":90750000,"lento_queda":44927096,"cuota_promedio":895833,"ratos":23.0,"pagos_motel":[1000000,750000,750000,750000,750000,750000,2000000,750000,750000,750000,750000,1000000],"ritmos":{"plan":{"ingresos":[3000000,4250000,6750000,9000000,11250000,12500000,17750000,18000000,18750000,18750000,18750000,18250000],"ia":[412500,412500,412500,742500,742500,742500,742500,742500,742500,742500,742500,742500],"api":[59400,99000,158400,217800,277200,316800,356400,396000,396000,396000,396000,396000],"srv":[46068,46068,46068,46068,46068,46068,46068,46068,46068,46068,46068,46068],"otros":[3170718,2194468,2581844,2975792,3369740,3588600,5557812,5251584,5807900,5807900,5807900,5295356],"queda":[-688686,1497964,3551188,5017840,6814492,7806032,11047220,11563848,11757532,11757532,11757532,11770076],"moteles":[3,5,8,11,14,16,18,20,20,20,20,20],"plan":["Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6"],"pagado":[0,0,4000000,0,0,2000000,0,0,0,0,0,0]},"lento":{"ingresos":[3000000,3250000,4000000,4750000,5500000,6250000,10750000,9000000,9750000,10500000,11250000,12750000],"ia":[412500,412500,412500,412500,412500,412500,412500,412500,742500,742500,742500,742500],"api":[59400,79200,99000,118800,138600,158400,178200,198000,217800,237600,257400,277200],"srv":[46068,46068,46068,46068,46068,46068,46068,46068,46068,46068,46068,46068],"otros":[3170718,2135468,2179718,2231668,2362984,2494300,4332196,3325792,3457108,3588424,3719740,3982372],"queda":[-688686,576764,1262714,1940964,2539848,3138732,5781036,5017640,5286524,5885408,6484292,7701860],"moteles":[3,4,5,6,7,8,9,10,11,12,13,14],"plan":["Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6","Cloud VPS 6"],"pagado":[0,0,0,4000000,0,2000000,0,0,0,0,0,0]}},"presupuesto":[{"moteles":10,"ia":412500,"api":198000,"srv":46068,"plan":"Cloud VPS 6","total":656568},{"moteles":20,"ia":742500,"api":396000,"srv":46068,"plan":"Cloud VPS 6","total":1184568},{"moteles":40,"ia":742500,"api":792000,"srv":78969,"plan":"Cloud VPS 8","total":1613469}],"tope_respuestas":1000,"api_usd":6.0,"trm":3300,"pendiente_2028":58000000};
+const NOM = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CORTO = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const mm = v => (v < 0 ? '−$' : '$') + (Math.abs(v) / 1e6).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' M';
+const pesos = v => (v < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString('es-CO');
+const corto = v => v >= 1e6 ? '$' + (v / 1e6).toLocaleString('es-CO', {maximumFractionDigits: 2}) + 'M' : '$' + Math.round(v / 1000) + 'K';
+const plata = v => Math.abs(v) >= 1e6 ? mm(v) : pesos(v);
+const suma = (a, n) => a.slice(0, n).reduce((x, y) => x + y, 0);
+
+// ---------- Gráfico principal: lo que entra (columnas) y lo que queda (línea) ----------
+const svg = document.getElementById('principal');
+const tip = document.getElementById('tip');
+const fig = document.getElementById('graf');
+let geo = null;
+function columna(x, y0, yt, bw) {
+  const r = Math.min(4, y0 - yt);
+  return `M${x},${y0}V${yt + r}Q${x},${yt} ${x + r},${yt}H${x + bw - r}Q${x + bw},${yt} ${x + bw},${yt + r}V${y0}Z`;
+}
+function draw() {
+  const W = svg.clientWidth || 640;
+  const H = W < 480 ? 290 : 340;
+  const m = {l: 48, r: W < 480 ? 58 : 70, t: 22, b: 52};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, lo = -2e6, hi = 20e6;
+  const y = v => m.t + ph * (hi - v) / (hi - lo);
+  const band = pw / 12, bw = Math.min(24, band * 0.62), cx = i => m.l + band * (i + 0.5), y0 = y(0);
+  let s = '';
+  for (const t of [0, 5e6, 10e6, 15e6, 20e6]) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" class="${t ? 'grid' : 'base'}"/>`;
+    s += `<text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t ? '$' + t / 1e6 + ' M' : '$0'}</text>`;
+  }
+  D.ingresos.forEach((v, i) => { s += `<path class="col" d="${columna(cx(i) - bw / 2, y0, y(v), bw)}"/>`; });
+  s += `<polyline class="ln" points="${D.queda.map((v, i) => cx(i) + ',' + y(v)).join(' ')}"/>`;
+  s += `<circle class="dot" cx="${cx(11)}" cy="${y(D.queda[11])}" r="4"/>`;
+  s += `<text class="lbl" x="${cx(11)}" y="${y(D.ingresos[11]) - 8}" text-anchor="middle">${mm(D.ingresos[11])}</text>`;
+  s += `<text class="lbl" x="${cx(11) + 10}" y="${y(D.queda[11]) + 4}">${mm(D.queda[11])}</text>`;
+  const ya = y(lo) + 18;
+  CORTO.forEach((n, i) => {
+    s += `<text x="${cx(i)}" y="${ya}" text-anchor="middle">${W < 480 ? n[0] : n}</text>`;
+    s += `<text class="mot" x="${cx(i)}" y="${ya + 20}" text-anchor="middle">${D.moteles[i]}</text>`;
+  });
+  s += `<text x="${m.l - 8}" y="${ya + 20}" text-anchor="end">Moteles</text>`;
+  D.ingresos.forEach((v, i) => {
+    s += `<rect class="hit" tabindex="0" data-i="${i}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ya + 26 - m.t}" aria-label="${NOM[i]}: entran ${mm(v)}, quedan ${mm(D.queda[i])}, ${D.moteles[i]} moteles"/>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('height', H);
+  svg.innerHTML = s;
+  geo = {cx, W};
+}
+function mostrar(i) {
+  tip.innerHTML = `<div>${NOM[i]} · ${D.moteles[i]} moteles</div>`
+    + `<div><i style="background:var(--s1);height:10px;width:10px;border-radius:2px"></i><strong>${mm(D.ingresos[i])}</strong> entran</div>`
+    + `<div><i style="background:var(--s2)"></i><strong>${mm(D.queda[i])}</strong> quedan</div>`;
+  const fb = fig.getBoundingClientRect(), sb = svg.getBoundingClientRect();
+  const left = sb.left - fb.left + geo.cx(i) * sb.width / geo.W;
+  const half = tip.offsetWidth / 2 + 8;
+  tip.style.left = Math.min(Math.max(left, half), fb.width - half) + 'px';
+  tip.style.top = (sb.top - fb.top + 8) + 'px';
+  tip.classList.add('on');
+}
+const ocultar = () => tip.classList.remove('on');
+svg.addEventListener('pointerover', e => { const i = e.target.dataset?.i; if (i !== undefined) mostrar(+i); });
+svg.addEventListener('focusin', e => { const i = e.target.dataset?.i; if (i !== undefined) mostrar(+i); });
+svg.addEventListener('pointerleave', ocultar);
+svg.addEventListener('focusout', ocultar);
+const filas = D.meses.map((_, i) => `<tr><td>${NOM[i]}</td><td>${D.moteles[i]}</td><td>${pesos(D.ingresos[i])}</td><td>${pesos(D.queda[i])}</td></tr>`);
+filas.push(`<tr class="total"><td>Total</td><td>${D.moteles[11]}</td><td>${pesos(D.total_ingresos)}</td><td>${pesos(D.total_queda)}</td></tr>`);
+document.querySelector('#tabla tbody').innerHTML = filas.join('');
+
+// ---------- Cómo paga cada motel: columnas con el pago de cada mes ----------
+const sp = document.getElementById('pagos');
+function drawPagos() {
+  const W = sp.clientWidth || 560, H = 250, m = {l: 56, r: 12, t: 26, b: 30};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, hi = 2e6;
+  const y = v => m.t + ph * (hi - v) / hi;
+  const band = pw / 12, bw = Math.min(24, band * 0.6), cx = i => m.l + band * (i + 0.5), y0 = y(0);
+  let s = '';
+  for (const t of [0, 5e5, 1e6, 1.5e6, 2e6]) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" class="${t ? 'grid' : 'base'}"/>`;
+    s += `<text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t ? corto(t) : '$0'}</text>`;
+  }
+  D.pagos_motel.forEach((v, i) => {
+    s += `<path class="col" d="${columna(cx(i) - bw / 2, y0, y(v), bw)}"/>`;
+    s += `<text class="lbl" x="${cx(i)}" y="${y(v) - 8}" text-anchor="middle">${corto(v)}</text>`;
+    s += `<text x="${cx(i)}" y="${y0 + 20}" text-anchor="middle">${CORTO[i]}</text>`;
+  });
+  sp.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  sp.setAttribute('height', H);
+  sp.innerHTML = s;
+}
+
+// ---------- Uso de la inversión ----------
+const DESC = {
+  'Dedicación de tiempo completo del fundador': 'Para trabajar solo en este plan de enero a marzo, mientras los ingresos aún no alcanzan para un sueldo.',
+  'IA y herramientas': 'Suscripción de IA y programas para hacer las páginas, el contenido y los informes.',
+  'Publicidad y material de venta': 'Anuncios, impresos y demostraciones para las visitas.',
+  'Visitas a moteles y demostraciones': 'Transporte para las reuniones en Palmira, Cali y alrededores.'
+};
+document.getElementById('usos').innerHTML = D.uso.map(([n, v]) =>
+  `<div class="uso"><b>${n}</b><em>${pesos(v)}</em><div class="barra"><i style="width:${v / D.inversion * 100}%"></i></div><p>${DESC[n]}</p></div>`).join('');
+
+// ---------- Calculadora ----------
+const selMes = document.getElementById('mes');
+selMes.innerHTML = NOM.map((n, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${n} de 2027</option>`).join('');
+function calcular() {
+  const k = document.querySelector('input[name="ritmo"]:checked').value;
+  const R = D.ritmos[k], n = +selMes.value, mes = NOM[n - 1];
+  const t = [
+    ['Moteles con contrato', R.moteles[n - 1], ''],
+    [`Proyección de ${mes.toLowerCase()}`, plata(R.ingresos[n - 1]), 'clave'],
+    ['Recogido hasta este mes', plata(suma(R.ingresos, n)), ''],
+    ['Gastado en IA (suscripción y herramientas)', plata(suma(R.ia, n)), ''],
+    ['Gastado en API (asistente de WhatsApp)', plata(suma(R.api, n)), ''],
+    [`Gastado en servidores (${R.plan[n - 1]})`, plata(suma(R.srv, n)), ''],
+    ['Otros costos: fijos, fotos, seguridad social e impuestos', plata(suma(R.otros, n)), ''],
+    ['Queda después de todos los costos', plata(suma(R.queda, n)), ''],
+    ['Pagado al inversionista', plata(suma(R.pagado, n)), 'clave'],
+  ];
+  document.getElementById('calc').innerHTML = t.map(([l, v, c]) => `<div class="tile ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+selMes.addEventListener('change', calcular);
+document.querySelectorAll('input[name="ritmo"]').forEach(r => r.addEventListener('change', calcular));
+
+// ---------- Presupuesto ----------
+const P = D.presupuesto;
+const fila = (nombre, f) => `<tr><td>${nombre}</td>${P.map(p => `<td>${f(p)}</td>`).join('')}</tr>`;
+document.querySelector('#presupuesto tbody').innerHTML = [
+  fila('IA: suscripción y herramientas', p => pesos(p.ia)),
+  fila(`API de IA para WhatsApp (US$${D.api_usd} por motel)`, p => pesos(p.api)),
+  fila('Servidor en Contabo con copias', p => `${pesos(p.srv)}<br><span class="small">${p.plan}</span>`),
+  fila('Mensajes de WhatsApp (Meta)', () => '$0'),
+  `<tr class="total"><td>Total al mes</td>${P.map(p => `<td>${pesos(p.total)}</td>`).join('')}</tr>`,
+].join('');
+
+draw();
+drawPagos();
+calcular();
+const ro = new ResizeObserver(() => { draw(); drawPagos(); });
+ro.observe(svg);
+ro.observe(sp);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
